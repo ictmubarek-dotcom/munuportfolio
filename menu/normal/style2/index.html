@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>MESOB CAFE • Fresh Taste. Beautiful Moments.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #FDF8F3;
+      --bg-card: #FFFFFF;
+      --text-primary: #2C1810;
+      --text-secondary: #7B6B5D;
+      --accent-warm: #C4956A;
+      --accent-deep: #8B5A3C;
+      --accent-soft: #E8D5C4;
+      --accent-cream: #F5EDE4;
+      --shadow-card: 0 2px 16px rgba(139, 90, 60, 0.08);
+      --shadow-hover: 0 8px 28px rgba(139, 90, 60, 0.15);
+      --border-light: #EDE0D4;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    body.dark {
+      --bg-primary: #1C1612;
+      --bg-card: #28211C;
+      --text-primary: #EDE0D4;
+      --text-secondary: #B8A898;
+      --accent-soft: #3D3028;
+      --accent-cream: #342922;
+      --border-light: #3D3028;
+      --shadow-card: 0 2px 16px rgba(0,0,0,0.3);
+      --shadow-hover: 0 8px 28px rgba(0,0,0,0.5);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background: linear-gradient(160deg, #FDF8F3 0%, #F5EDE4 30%, #EDE0D4 60%, #FDF8F3 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: all 0.4s ease;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.dark {
+      background: linear-gradient(160deg, #1C1612 0%, #231D17 30%, #28211C 60%, #1C1612 100%);
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px 100px;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(253, 248, 243, 0.85);
+      backdrop-filter: blur(20px);
+      z-index: 40;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    body.dark .header {
+      background: rgba(28, 22, 18, 0.85);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #C4956A, #8B5A3C);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(139, 90, 60, 0.25);
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-text h2 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #2C1810;
+    }
+
+    body.dark .logo-text h2 {
+      color: #EDE0D4;
+    }
+
+    .logo-text span {
+      font-size: 10px;
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 17px;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+      background: #8B5A3C;
+      color: white;
+      border-color: #8B5A3C;
+    }
+
+    .lang-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: #8B5A3C;
+      color: white;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 10px rgba(139, 90, 60, 0.25);
+      transition: all 0.3s;
+    }
+
+    .lang-badge:active {
+      transform: scale(0.95);
+    }
+
+    /* Hero Welcome Section */
+    .hero-welcome {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5EDE4 100%);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin: 16px 0 20px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(139, 90, 60, 0.1);
+      border: 1px solid #EDE0D4;
+      position: relative;
+      overflow: hidden;
+      animation: floatHero 5s ease-in-out infinite;
+    }
+
+    body.dark .hero-welcome {
+      background: linear-gradient(135deg, #28211C 0%, #342922 100%);
+      border-color: #3D3028;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    @keyframes floatHero {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-welcome h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #2C1810;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    body.dark .hero-welcome h1 {
+      color: #EDE0D4;
+    }
+
+    .hero-welcome .welcome-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: #8B5A3C;
+      margin-bottom: 8px;
+    }
+
+    body.dark .hero-welcome .welcome-subtitle {
+      color: #C4956A;
+    }
+
+    .hero-welcome .welcome-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .hero-welcome .hero-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-icons img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Search Bar */
+    .search-container {
+      margin: 8px 0 18px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-bar {
+      flex: 1;
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-bar i {
+      color: #8B5A3C;
+      font-size: 16px;
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .search-btn {
+      background: #8B5A3C;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(139, 90, 60, 0.3);
+      transition: all 0.3s;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .search-btn:active {
+      transform: scale(0.95);
+      background: #6B4530;
+    }
+
+    /* Category Pills */
+    .category-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 18px;
+      scrollbar-width: none;
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-pill {
+      padding: 9px 18px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .category-pill img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .category-pill.active {
+      background: #8B5A3C;
+      color: white;
+      border-color: #8B5A3C;
+      box-shadow: 0 4px 16px rgba(139, 90, 60, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 6px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title .count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Menu Grid */
+    .menu-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .food-card-modern {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .food-card-modern:active {
+      transform: scale(0.97);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .food-card-modern .card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #F5EDE4, #E8D5C4);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .food-card-modern .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    body.dark .food-card-modern .card-img {
+      background: linear-gradient(145deg, #342922, #3D3028);
+    }
+
+    .card-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #2C1810;
+    }
+
+    body.dark .card-info h3 {
+      color: #EDE0D4;
+    }
+
+    .card-info .card-desc {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .card-info .card-ingredients {
+      font-size: 9px;
+      color: #8B5A3C;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .price-tag {
+      background: #8B5A3C;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 28px 28px 0 0;
+      padding: 22px 20px 30px;
+      animation: slideUp 0.35s ease;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.2);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-handle {
+      width: 36px;
+      height: 4px;
+      background: #D0C8C0;
+      border-radius: 2px;
+      margin: 0 auto 18px;
+    }
+
+    .modal-img-large {
+      width: 100%;
+      height: 170px;
+      background: linear-gradient(145deg, #F5EDE4, #E8D5C4);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-img-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    body.dark .modal-img-large {
+      background: linear-gradient(145deg, #342922, #3D3028);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 440px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 8px 30px rgba(139, 90, 60, 0.15);
+      border: 1px solid var(--border-light);
+      z-index: 50;
+    }
+
+    .nav-item-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: 0.3s;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+    }
+
+    .nav-item-bottom i {
+      font-size: 18px;
+    }
+
+    .nav-item-bottom.active {
+      color: #8B5A3C;
+    }
+
+    /* Ripple Effect */
+    .ripple-effect {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ripple-effect::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      padding-top: 100%;
+      border-radius: 50%;
+      background: rgba(139, 90, 60, 0.2);
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ripple-effect:active::after {
+      animation: ripple 0.5s ease-out;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(0); opacity: 0.4; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=150&q=80" alt="Logo">
+        </div>
+        <div class="logo-text">
+          <h2 id="cafeName">MESOB CAFE</h2>
+          <span id="tagline">Artisan Coffee • Fresh Food</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="lang-badge ripple-effect" id="langToggle">አማ</span>
+        <div class="icon-btn ripple-effect" id="themeToggle">
+          <i class="fas fa-moon"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Welcome Section -->
+    <div class="hero-welcome">
+      <h1 id="heroTitle">Welcome to MESOB CAFE</h1>
+      <div class="welcome-subtitle" id="heroSub">Fresh Taste • Beautiful Moments</div>
+      <div class="welcome-desc" id="heroDesc">
+        Experience the finest Ethiopian coffee and homemade delights in a warm, welcoming atmosphere. Every sip tells a story.
+      </div>
+      <div class="hero-icons">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=100&q=80" alt="Coffee">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=100&q=80" alt="Pastry">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=100&q=80" alt="Cake">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=100&q=80" alt="Salad">
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search menu...">
+      </div>
+      <button class="search-btn ripple-effect" id="searchButton">
+        <i class="fas fa-search"></i> <span id="searchText">Search</span>
+      </button>
+    </div>
+
+    <!-- Categories -->
+    <div class="category-scroll" id="categoryScroll">
+      <div class="category-pill active" data-category="all">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=100&q=80" alt="All">
+        <span>All</span>
+      </div>
+      <div class="category-pill" data-category="coffee">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=100&q=80" alt="Coffee">
+        <span>Coffee</span>
+      </div>
+      <div class="category-pill" data-category="drinks">
+        <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=100&q=80" alt="Drinks">
+        <span>Drinks</span>
+      </div>
+      <div class="category-pill" data-category="fast food">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=100&q=80" alt="Fast Food">
+        <span>Fast Food</span>
+      </div>
+      <div class="category-pill" data-category="meals">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=100&q=80" alt="Meals">
+        <span>Meals</span>
+      </div>
+      <div class="category-pill" data-category="desserts">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=100&q=80" alt="Desserts">
+        <span>Desserts</span>
+      </div>
+      <div class="category-pill" data-category="healthy">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=100&q=80" alt="Healthy">
+        <span>Healthy</span>
+      </div>
+    </div>
+
+    <!-- Menu Section -->
+    <div class="section-title">
+      <span id="sectionLabel">Today's Menu</span>
+      <span class="count" id="itemCount">12 items</span>
+    </div>
+    <div class="menu-grid-2col" id="menuGrid"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-img-large" id="modalImgContainer">
+        <img id="modalImg" src="" alt="Food item">
+      </div>
+      <h2 id="modalName" style="font-size:20px; margin-bottom:6px;"></h2>
+      <p id="modalDesc" style="color:var(--text-secondary); margin-bottom:8px; font-size:14px;"></p>
+      <p style="font-weight:600; font-size:13px;"><span id="modalIngLabel">Ingredients:</span> <span id="modalIngredients"></span></p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+        <span style="font-size:22px; font-weight:700; color:#8B5A3C;" id="modalPrice"></span>
+        <button class="icon-btn ripple-effect" id="closeModal" style="width:44px;height:44px;font-size:18px;">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-item-bottom active" id="navHome"><i class="fas fa-home"></i> <span>Home</span></button>
+    <button class="nav-item-bottom" id="navMenu"><i class="fas fa-list"></i> <span>Menu</span></button>
+    <button class="nav-item-bottom" id="navAbout"><i class="fas fa-info-circle"></i> <span>About</span></button>
+    <button class="nav-item-bottom" id="navContact"><i class="fas fa-phone-alt"></i> <span>Contact</span></button>
+  </div>
+
+  <script>
+    (function() {
+      // ========== MENU DATA (Easy to Edit) ==========
+      const menuItems = [
+        { category: "coffee", name: "Cappuccino", nameAm: "ካፑቺኖ", description: "Velvety espresso with steamed milk foam", descriptionAm: "ለስላሳ ኤስፕሬሶ ከእንፋሎት ወተት ጋር", ingredients: "Coffee, milk, cocoa", ingredientsAm: "ቡና፣ ወተት፣ ኮኮዋ", price: "80 ETB", image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" },
+        { category: "coffee", name: "Macchiato", nameAm: "ማኪያቶ", description: "Rich Ethiopian coffee marked with milk", descriptionAm: "ጥሩ የኢትዮጵያ ቡና ከወተት ጋር", ingredients: "Coffee, milk, sugar", ingredientsAm: "ቡና፣ ወተት፣ ስኳር", price: "95 ETB", image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" },
+        { category: "drinks", name: "Mango Smoothie", nameAm: "ማንጎ ስሙዚ", description: "Tropical mango blended with yogurt", descriptionAm: "ትሮፒካል ማንጎ ከእርጎ ጋር የተዋሃደ", ingredients: "Mango, yogurt, honey", ingredientsAm: "ማንጎ፣ እርጎ፣ ማር", price: "120 ETB", image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=400&q=80" },
+        { category: "drinks", name: "Lemon Mint", nameAm: "ሎሚ ናና", description: "Fresh lemonade with garden mint", descriptionAm: "ትኩስ ሎሚ ከአትክልት ናና ጋር", ingredients: "Lemon, mint, soda", ingredientsAm: "ሎሚ፣ ናና፣ ሶዳ", price: "90 ETB", image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" },
+        { category: "fast food", name: "Classic Burger", nameAm: "ክላሲክ በርገር", description: "Angus beef with cheddar & veggies", descriptionAm: "አንገስ ስጋ ከቼዳር እና አትክልቶች ጋር", ingredients: "Beef, cheese, lettuce, bun", ingredientsAm: "ስጋ፣ አይብ፣ ሰላጣ፣ ዳቦ", price: "150 ETB", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" },
+        { category: "fast food", name: "Chicken Wrap", nameAm: "ዶሮ ውራፕ", description: "Grilled chicken with garlic sauce", descriptionAm: "የተጠበሰ ዶሮ ከነጭ ሽንኩርት መረቅ ጋር", ingredients: "Chicken, tortilla, salad", ingredientsAm: "ዶሮ፣ ቶርቲያ፣ ሰላጣ", price: "165 ETB", image: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80" },
+        { category: "meals", name: "Tibs Platter", nameAm: "ጥብስ ሳህን", description: "Ethiopian style sautéed beef tibs", descriptionAm: "የኢትዮጵያ ዘይቤ የተጠበሰ ስጋ ጥብስ", ingredients: "Beef, onion, pepper, injera", ingredientsAm: "ስጋ፣ ሽንኩርት፣ ቃሪያ፣ እንጀራ", price: "210 ETB", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" },
+        { category: "meals", name: "Veggie Combo", nameAm: "አትክልት ጥምር", description: "Seasonal vegetables with spiced rice", descriptionAm: "ወቅታዊ አትክልቶች ከቅመም ሩዝ ጋር", ingredients: "Carrots, broccoli, rice", ingredientsAm: "ካሮት፣ ብሮኮሊ፣ ሩዝ", price: "175 ETB", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80" },
+        { category: "desserts", name: "Chocolate Lava", nameAm: "ቸኮሌት ላቫ", description: "Warm molten chocolate cake", descriptionAm: "ሞቅ ያለ የቀለጠ ቸኮሌት ኬክ", ingredients: "Chocolate, flour, egg", ingredientsAm: "ቸኮሌት፣ ዱቄት፣ እንቁላል", price: "130 ETB", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80" },
+        { category: "desserts", name: "Tiramisu", nameAm: "ቲራሚሱ", description: "Classic Italian coffee dessert", descriptionAm: "ክላሲክ የጣሊያን ቡና ጣፋጭ", ingredients: "Mascarpone, coffee, cocoa", ingredientsAm: "ማስካርፖኔ፣ ቡና፣ ኮኮዋ", price: "140 ETB", image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=80" },
+        { category: "healthy", name: "Avocado Toast", nameAm: "አቮካዶ ቶስት", description: "Smashed avocado on sourdough", descriptionAm: "የተፈጨ አቮካዶ በመጥፋት ዳቦ ላይ", ingredients: "Avocado, bread, lime, chili", ingredientsAm: "አቮካዶ፣ ዳቦ፣ ሎሚ፣ ቃሪያ", price: "145 ETB", image: "https://images.unsplash.com/photo-1588137378633-dea1336ce1e2?auto=format&fit=crop&w=400&q=80" },
+        { category: "healthy", name: "Quinoa Bowl", nameAm: "ኪኖዋ ቦውል", description: "Superfood salad with greens", descriptionAm: "ልዕለ-ምግብ ሰላጣ ከአረንጓዴ ጋር", ingredients: "Quinoa, spinach, tomato", ingredientsAm: "ኪኖዋ፣ ስፒናች፣ ቲማቲም", price: "160 ETB", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80" }
+      ];
+
+      const translations = {
+        en: {
+          cafeName: "MESOB CAFE", tagline: "Artisan Coffee • Fresh Food",
+          heroTitle: "Welcome to MESOB CAFE", heroSub: "Fresh Taste • Beautiful Moments", heroDesc: "Experience the finest Ethiopian coffee and homemade delights in a warm, welcoming atmosphere. Every sip tells a story.",
+          searchPlaceholder: "Search menu...", searchText: "Search",
+          all: "All", coffee: "Coffee", drinks: "Drinks", fastfood: "Fast Food", meals: "Meals", desserts: "Desserts", healthy: "Healthy",
+          sectionLabel: "Today's Menu", items: "items",
+          home: "Home", menu: "Menu", about: "About", contact: "Contact",
+          ingredients: "Ingredients:", close: "Close",
+          aboutMsg: "MESOB CAFE • Est. 2024 • Addis Ababa\nArtisan coffee & fresh homemade food"
+        },
+        am: {
+          cafeName: "መሶብ ካፌ", tagline: "የእጅ ጥበብ ቡና • ትኩስ ምግብ",
+          heroTitle: "እንኳን ወደ መሶብ ካፌ በደህና መጡ", heroSub: "ትኩስ ጣዕም • የሚያምሩ ጊዜያት", heroDesc: "ምርጥ የኢትዮጵያ ቡና እና በቤት የተሰሩ ጣፋጮችን በሞቅ እና አቀባበል አየር ውስጥ ይለማመዱ። እያንዳንዱ ጭማቂ ታሪክ ይናገራል።",
+          searchPlaceholder: "ምናሌ ይፈልጉ...", searchText: "ፈልግ",
+          all: "ሁሉም", coffee: "ቡና", drinks: "መጠጦች", fastfood: "ፈጣን ምግብ", meals: "ምግቦች", desserts: "ጣፋጮች", healthy: "ጤናማ",
+          sectionLabel: "የዛሬ ምናሌ", items: "ዕቃዎች",
+          home: "መነሻ", menu: "ምናሌ", about: "ስለኛ", contact: "አድራሻ",
+          ingredients: "ንጥረ ነገሮች:", close: "ዝጋ",
+          aboutMsg: "መሶብ ካፌ • 2016 ዓ.ም • አዲስ አበባ\nየእጅ ጥበብ ቡና እና ትኩስ የቤት ምግብ"
+        }
+      };
+
+      let currentLang = 'en';
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      const menuGrid = document.getElementById('menuGrid');
+      const modalOverlay = document.getElementById('modalOverlay');
+      const searchInput = document.getElementById('searchInput');
+
+      function t(key) {
+        return translations[currentLang][key] || key;
+      }
+
+      function applyLanguage() {
+        document.getElementById('cafeName').textContent = t('cafeName');
+        document.getElementById('tagline').textContent = t('tagline');
+        document.getElementById('heroTitle').textContent = t('heroTitle');
+        document.getElementById('heroSub').textContent = t('heroSub');
+        document.getElementById('heroDesc').textContent = t('heroDesc');
+        searchInput.placeholder = t('searchPlaceholder');
+        document.getElementById('searchText').textContent = t('searchText');
+        document.getElementById('sectionLabel').textContent = t('sectionLabel');
+        document.getElementById('langToggle').textContent = currentLang === 'en' ? 'አማ' : 'EN';
+        
+        const pills = document.querySelectorAll('.category-pill span:last-child');
+        if(pills.length) {
+          const keys = ['all','coffee','drinks','fastfood','meals','desserts','healthy'];
+          pills.forEach((span, i) => { if(keys[i]) span.textContent = t(keys[i]); });
+        }
+        
+        document.querySelector('#navHome span').textContent = t('home');
+        document.querySelector('#navMenu span').textContent = t('menu');
+        document.querySelector('#navAbout span').textContent = t('about');
+        document.querySelector('#navContact span').textContent = t('contact');
+        document.getElementById('modalIngLabel').textContent = t('ingredients');
+        renderMenu();
+      }
+
+      function renderMenu() {
+        let filtered = menuItems.filter(item => {
+          const matchCat = currentCategory === 'all' || item.category === currentCategory;
+          const searchTerm = searchQuery.toLowerCase();
+          const matchSearch = !searchTerm || 
+            item.name.toLowerCase().includes(searchTerm) ||
+            item.nameAm.includes(searchTerm) ||
+            item.description.toLowerCase().includes(searchTerm) ||
+            item.descriptionAm.includes(searchTerm);
+          return matchCat && matchSearch;
+        });
+
+        document.getElementById('itemCount').textContent = `${filtered.length} ${t('items')}`;
+        menuGrid.innerHTML = filtered.map(item => `
+          <div class="food-card-modern ripple-effect" data-name="${item.name}">
+            <div class="card-img">
+              <img src="${item.image}" alt="${currentLang === 'am' ? item.nameAm : item.name}">
+            </div>
+            <div class="card-info">
+              <h3>${currentLang === 'am' ? item.nameAm : item.name}</h3>
+              <div class="card-desc">${currentLang === 'am' ? item.descriptionAm : item.description}</div>
+              <div class="card-ingredients">${currentLang === 'am' ? item.ingredientsAm : item.ingredients}</div>
+              <span class="price-tag">${item.price}</span>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.food-card-modern').forEach(card => {
+          card.addEventListener('click', function() {
+            const name = this.dataset.name;
+            const item = menuItems.find(i => i.name === name);
+            if(item) openModal(item);
+          });
+        });
+      }
+
+      function openModal(item) {
+        document.getElementById('modalImg').src = item.image;
+        document.getElementById('modalImg').alt = currentLang === 'am' ? item.nameAm : item.name;
+        document.getElementById('modalName').textContent = currentLang === 'am' ? item.nameAm : item.name;
+        document.getElementById('modalDesc').textContent = currentLang === 'am' ? item.descriptionAm : item.description;
+        document.getElementById('modalIngredients').textContent = currentLang === 'am' ? item.ingredientsAm : item.ingredients;
+        document.getElementById('modalPrice').textContent = item.price;
+        modalOverlay.classList.add('active');
+      }
+
+      // Language toggle
+      document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'am' : 'en';
+        applyLanguage();
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const icon = document.querySelector('#themeToggle i');
+        icon.className = document.body.classList.contains('dark') ? 'fas fa-sun' : 'fas fa-moon';
+        localStorage.setItem('mesobCafeTheme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      if(localStorage.getItem('mesobCafeTheme') === 'dark') {
+        document.body.classList.add('dark');
+        document.querySelector('#themeToggle i').className = 'fas fa-sun';
+      }
+
+      // Category pills
+      document.querySelectorAll('.category-pill').forEach(pill => {
+        pill.addEventListener('click', function() {
+          document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+          this.classList.add('active');
+          currentCategory = this.dataset.category;
+          renderMenu();
+        });
+      });
+
+      // Search
+      document.getElementById('searchButton').addEventListener('click', () => {
+        searchQuery = searchInput.value;
+        renderMenu();
+      });
+
+      searchInput.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter') {
+          searchQuery = searchInput.value;
+          renderMenu();
+        }
+      });
+
+      // Modal close
+      document.getElementById('closeModal').addEventListener('click', () => modalOverlay.classList.remove('active'));
+      modalOverlay.classList.remove('active'); // ensure closed initially
+      modalOverlay.addEventListener('click', (e) => {
+        if(e.target === modalOverlay) modalOverlay.classList.remove('active');
+      });
+
+      // Bottom nav
+      document.getElementById('navHome').addEventListener('click', () => {
+        window.scrollTo({top:0, behavior:'smooth'});
+        setActiveNav('navHome');
+      });
+      document.getElementById('navMenu').addEventListener('click', () => {
+        document.getElementById('menuGrid').scrollIntoView({behavior:'smooth'});
+        setActiveNav('navMenu');
+      });
+      document.getElementById('navAbout').addEventListener('click', () => {
+        alert(t('aboutMsg'));
+        setActiveNav('navAbout');
+      });
+      document.getElementById('navContact').addEventListener('click', () => {
+        alert(currentLang === 'en' ? '📞 +251 911 234567\n📍 Bole, Addis Ababa\n📧 mesob@cafe.et' : '📞 +251 911 234567\n📍 ቦሌ፣ አዲስ አበባ\n📧 mesob@cafe.et');
+        setActiveNav('navContact');
+      });
+
+      function setActiveNav(id) {
+        document.querySelectorAll('.nav-item-bottom').forEach(n => n.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+      }
+
+      // Initialize
+      applyLanguage();
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>

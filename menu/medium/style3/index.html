@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MESOB CAFE - Digital Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Controls Container (Theme & Language Switchers) -->
+    <div class="top-controls">
+        <button id="lang-toggle" class="control-btn" aria-label="Toggle Language">አማ</button>
+        <button id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="logo-badge">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h1>MESOB CAFE</h1>
+            <p class="tagline" data-en="Fresh Taste. Beautiful Moments." data-am="ልዩ ጣዕም ከ ውብ ጊዜ ጋር">Fresh Taste. Beautiful Moments.</p>
+            <p class="hero-desc" data-en="Discover our special menu crafted with love and passion." data-am="በፍቅር እና በልዩ ጥንቃቄ የተዘጋጁ ልዩ ምግቦቻችንን ይጎብኙ።">Discover our special menu crafted with love and passion.</p>
+            <a href="#menu-section" class="cta-btn ripple" data-en="View Menu" data-am="ሜኑ ይመልከቱ">View Menu</a>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav" id="category-nav">
+        <div class="category-container" id="category-container">
+            <!-- Categories injected via JS -->
+        </div>
+    </nav>
+
+    <!-- Menu Section (Grid View) -->
+    <main class="menu-section" id="menu-section">
+        <div class="section-title">
+            <h2 data-en="Our Menu" data-am="የእኛ ምግቦች">Our Menu</h2>
+            <p data-en="Tap items for ingredients & details" data-am="ዝርዝር መረጃዎችን ለማየት እቃውን ይጫኑ">Tap items for ingredients & details</p>
+        </div>
+        <div class="menu-grid" id="menu-grid">
+            <!-- Menu items injected via JS -->
+        </div>
+    </main>
+
+    <!-- Food Details Modal -->
+    <div class="modal-overlay" id="food-modal">
+        <div class="modal-card">
+            <button class="close-modal" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-img-container">
+                <img id="modal-img" src="" alt="Food Image">
+            </div>
+            <div class="modal-body">
+                <h3 id="modal-name">Food Name</h3>
+                <p id="modal-desc" class="modal-desc">Description goes here...</p>
+                <div class="modal-ingredients">
+                    <i class="fa-solid fa-seedling"></i> <span id="modal-ingredients">Ingredients list</span>
+                </div>
+                <div class="modal-footer">
+                    <span id="modal-price" class="modal-price">0 ETB</span>
+                    <button class="order-btn ripple" id="order-btn" data-en="Order Now" data-am="ይዘዙ">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Mobile Navigation -->
+    <div class="floating-nav">
+        <a href="#home" class="nav-item active"><i class="fa-solid fa-house"></i><span data-en="Home" data-am="መነሻ">Home</span></a>
+        <a href="#menu-section" class="nav-item"><i class="fa-solid fa-book-open"></i><span data-en="Menu" data-am="ሜኑ">Menu</span></a>
+        <a href="#category-nav" class="nav-item"><i class="fa-solid fa-layer-group"></i><span data-en="Categories" data-am="ምድቦች">Categories</span></a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
